@@ -1,0 +1,778 @@
+/* ---------- Colours ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #fff;
+  --ink: #000;
+  --ink-soft: #4a5464;
+  --field-line: #7c8797;
+  --danger: #b3261e;
+
+  --steel: #8b95a3;
+  --steel-light: #a6afbb;
+  --steel-dark: #6a7482;
+}
+
+/* One set per tag. colorFor() picks which one a name gets. */
+[data-color='blue'] { --tag: #1150a5; --tag-deep: #003070; --tag-tint: #ddebff; --tag-shade: #b9d3f9; --tag-text: #1150a5; }
+[data-color='green'] { --tag: #0e673d; --tag-deep: #004324; --tag-tint: #daf0e1; --tag-shade: #b9dbc4; --tag-text: #0e673d; }
+[data-color='burgundy'] { --tag: #8c1737; --tag-deep: #5b001d; --tag-tint: #ffe1e4; --tag-shade: #f6c2c6; --tag-text: #8c1737; }
+[data-color='violet'] { --tag: #5732a2; --tag-deep: #36186d; --tag-tint: #eae6fe; --tag-shade: #d2caf6; --tag-text: #5732a2; }
+[data-color='teal'] { --tag: #01626d; --tag-deep: #003f46; --tag-tint: #d8eef2; --tag-shade: #b7d8dd; --tag-text: #01626d; }
+[data-color='rust'] { --tag: #a03c05; --tag-deep: #6e2500; --tag-tint: #fee3d9; --tag-shade: #f4c5b3; --tag-text: #a03c05; }
+[data-color='olive'] { --tag: #535f0f; --tag-deep: #353d00; --tag-tint: #e7edd6; --tag-shade: #ced6b5; --tag-text: #535f0f; }
+[data-color='cerise'] { --tag: #a20f6b; --tag-deep: #6e0046; --tag-tint: #fde1ed; --tag-shade: #f1c2d6; --tag-text: #a20f6b; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15181d;
+    --ink: #eef1f5;
+    --ink-soft: #b4bdc9;
+    --field-line: #727d8d;
+    --danger: #ff9d94;
+  }
+
+  [data-color='blue'] { --tag-tint: #1e2e46; --tag-shade: #0c1625; --tag-text: #95c0ff; }
+  [data-color='green'] { --tag-tint: #203327; --tag-shade: #0d1912; --tag-text: #97ccaa; }
+  [data-color='burgundy'] { --tag-tint: #432327; --tag-shade: #230f12; --tag-text: #f9a1ac; }
+  [data-color='violet'] { --tag-tint: #2f2945; --tag-shade: #171324; --tag-text: #c0b0ff; }
+  [data-color='teal'] { --tag-tint: #1e3235; --tag-shade: #0c181a; --tag-text: #94c8d1; }
+  [data-color='rust'] { --tag-tint: #41261b; --tag-shade: #22110a; --tag-text: #f6a88a; }
+  [data-color='olive'] { --tag-tint: #2c301e; --tag-shade: #15170c; --tag-text: #b9c491; }
+  [data-color='cerise'] { --tag-tint: #412331; --tag-shade: #220f18; --tag-text: #fe99ca; }
+}
+
+/* ---------- Shared ---------- */
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tag-text);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.primary {
+  border: 0;
+  border-radius: 10px;
+  background: var(--tag);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.primary:hover {
+  background: var(--tag-deep);
+}
+
+.primary:disabled {
+  cursor: default;
+}
+
+/* ---------- Key tag ---------- */
+
+.tag {
+  display: block;
+  overflow: visible;
+  view-transition-name: key-tag;
+  filter: drop-shadow(18px 20px 0 var(--tag-shade));
+}
+
+.tag path,
+.tag circle {
+  transition: fill 0.3s;
+}
+
+.tag-swing {
+  transform-origin: 200px 42px;
+}
+
+.tag-face { fill: var(--tag); }
+.tag-edge { fill: var(--tag-deep); }
+.tag-rim { fill: none; stroke: #fff; stroke-linecap: round; stroke-opacity: 0.38; stroke-width: 2; }
+.tag-ring { fill: none; stroke: var(--steel-light); stroke-width: 7; }
+.tag-groove { fill: none; stroke: var(--steel-dark); stroke-width: 3; stroke-linecap: round; }
+.tag-peg { fill: #4a5464; }
+.steel { fill: var(--steel); }
+
+.tag-print { fill: #fff; text-anchor: middle; }
+.tag-brand { font-size: 17px; font-weight: 600; }
+.tag-name { font-weight: 700; white-space: pre; }
+.tag-blank { fill-opacity: 0.6; }
+.tag-small { font-size: 13px; font-weight: 500; }
+
+::view-transition-group(key-tag) {
+  animation-duration: 0.45s;
+}
+
+/* ---------- Join screen ---------- */
+
+.join {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* On a phone the tag hangs from the top edge and tucks in behind the form. */
+.join-tag {
+  --height: clamp(150px, 26vh, 280px);
+  --height: clamp(150px, 26svh, 280px);
+  display: flex;
+  flex: none;
+  justify-content: center;
+  height: var(--height);
+  overflow: hidden;
+  background: var(--tag-tint);
+  transition: background-color 0.3s;
+}
+
+.join-tag .tag {
+  flex: none;
+  height: calc(var(--height) * 1.55);
+  margin-top: calc(var(--height) * -0.03);
+}
+
+.join-tag .tag-brand,
+.join-tag .tag-small {
+  visibility: hidden;
+}
+
+.join-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 468px;
+  margin: 0 auto;
+  padding: 18px 24px 20px;
+}
+
+.join h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lead {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.modes,
+.fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modes {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0 14px;
+}
+
+.modes label {
+  position: relative;
+  cursor: pointer;
+}
+
+.modes span {
+  display: block;
+  padding: 4px 0;
+  border-bottom: 4px solid transparent;
+  color: var(--ink-soft);
+  font-size: clamp(20px, 6.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  transition: border-color 0.3s;
+}
+
+.modes label:hover span {
+  color: var(--ink);
+}
+
+.modes input:checked + span {
+  border-color: var(--tag-text);
+  color: var(--ink);
+}
+
+.modes input:focus-visible + span {
+  outline: 3px solid var(--tag-text);
+  outline-offset: 4px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.control {
+  position: relative;
+}
+
+.control input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 17px;
+}
+
+.control input:hover {
+  border-color: var(--ink);
+}
+
+.control input:focus {
+  border-color: var(--tag-text);
+  outline: 2px solid var(--tag-text);
+  outline-offset: 0;
+}
+
+.control input[aria-invalid] {
+  border-color: var(--danger);
+}
+
+.control input[name='password'] {
+  padding-right: 76px;
+}
+
+.reveal {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--tag-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reveal:hover {
+  background: var(--tag-tint);
+}
+
+.note {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.note-error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.form-error {
+  margin: 0 0 14px;
+}
+
+.fields:disabled {
+  opacity: 0.6;
+}
+
+.join .primary {
+  width: 100%;
+  height: 52px;
+  font-size: 17px;
+}
+
+.join footer {
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .join {
+    flex-direction: row;
+  }
+
+  .join-tag {
+    position: sticky;
+    top: 0;
+    flex: 1;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .join-tag .tag {
+    height: min(78vh, 660px);
+    margin: 0;
+  }
+
+  .join-tag .tag-brand,
+  .join-tag .tag-small {
+    visibility: visible;
+  }
+
+  .join-main {
+    max-width: none;
+    margin: 0;
+    padding: 40px clamp(40px, 6.5vw, 112px) 32px;
+  }
+
+  .join-main > * {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Set from the top, so an error message never makes the whole form jump. */
+  .join-main h1 {
+    margin-top: 12vh;
+  }
+
+  .modes {
+    margin: 28px 0 20px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    margin-bottom: 6px;
+  }
+}
+
+/* ---------- Chat screen ---------- */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.side {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px 8px 14px;
+  background: var(--tag-tint);
+}
+
+/* Too small to read on a phone, so the tag is only a marker next to the name. */
+.side .tag {
+  flex: none;
+  width: 36px;
+  height: 54px;
+  margin: -4px 0;
+  filter: none;
+}
+
+.side .tag-print,
+.side .tag-key,
+.side .tag-rim {
+  visibility: hidden;
+}
+
+.side-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.side h1 {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side h2 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.people {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  list-style: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people li {
+  display: inline;
+}
+
+.people li:not(:last-child)::after {
+  content: ', ';
+}
+
+.people .avatar {
+  display: none;
+}
+
+.leave {
+  flex: none;
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid var(--tag-text);
+  border-radius: 10px;
+  background: none;
+  color: var(--tag-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.leave:hover {
+  background: var(--tag);
+  border-color: var(--tag);
+  color: #fff;
+}
+
+.talk {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.banner:not(:empty) {
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Positioned so the hidden "You" labels scroll with it instead of stretching the page. */
+.log {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.log:focus-visible {
+  outline-offset: -3px;
+}
+
+.log > * {
+  flex: none;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Short conversations sit at the bottom, next to where you type. */
+.log > :first-child {
+  margin-top: auto;
+}
+
+.day {
+  padding: 20px 0 12px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.group {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.day + .group {
+  margin-top: 0;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tag);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  place-items: center;
+}
+
+.bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 78%;
+}
+
+.mine .bubbles {
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.author {
+  color: var(--tag-text);
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.bubble {
+  padding: 8px 14px;
+  border-radius: 6px 18px 18px 6px;
+  background: var(--tag-tint);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.author + .bubble {
+  border-top-left-radius: 18px;
+}
+
+.bubble:last-of-type {
+  border-bottom-left-radius: 18px;
+}
+
+.mine .bubble {
+  border-radius: 18px 6px 6px 18px;
+  background: var(--tag);
+  color: #fff;
+}
+
+.mine .sr-only + .bubble {
+  border-top-right-radius: 18px;
+}
+
+.mine .bubble:last-of-type {
+  border-bottom-right-radius: 18px;
+}
+
+.bubbles time {
+  padding: 1px 2px 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log > .empty {
+  max-width: 380px;
+  margin: auto;
+  text-align: center;
+}
+
+.empty h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.empty p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.composer {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 792px;
+  margin: 0 auto;
+  padding: 8px 16px 16px;
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 150px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--paper);
+  line-height: 1.45;
+  resize: none;
+}
+
+.composer textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.composer textarea:focus {
+  border-color: var(--tag-text);
+  outline: 1px solid var(--tag-text);
+  outline-offset: 0;
+}
+
+.composer .primary {
+  flex: none;
+  height: 48px;
+  padding: 0 22px;
+}
+
+.composer .primary:disabled {
+  background: var(--tag-tint);
+  color: var(--ink-soft);
+}
+
+.jump {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .chat {
+    flex-direction: row;
+  }
+
+  .side {
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+    width: 300px;
+    padding: 28px 24px 24px;
+  }
+
+  .side .tag {
+    align-self: center;
+    width: auto;
+    height: min(342px, 38vh);
+    margin: 0;
+    filter: drop-shadow(12px 13px 0 var(--tag-shade));
+  }
+
+  .side .tag-print,
+  .side .tag-key,
+  .side .tag-rim {
+    visibility: visible;
+  }
+
+  .side .tag-small {
+    display: none;
+  }
+
+  /* A long list scrolls here, so the Leave button never moves. */
+  .side-text {
+    overflow-y: auto;
+  }
+
+  .side .tag-brand {
+    font-size: 21px;
+  }
+
+  /* The tag already shows the name here, unless it had to cut it short. */
+  .side h1:not(.cut-short) {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .side h1.cut-short {
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .side h2 {
+    position: static;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    clip-path: none;
+  }
+
+  .people {
+    color: inherit;
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .people li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .people li:not(:last-child)::after {
+    content: none;
+  }
+
+  .people .avatar {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .log {
+    padding: 16px 32px 24px;
+  }
+
+  .composer {
+    max-width: 824px;
+    padding: 8px 32px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
