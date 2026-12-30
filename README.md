@@ -3,8 +3,8 @@
     A modern real-time chat application with
     password-protected rooms, built using 
     React, Node.js, Socket.IO, and MongoDB.
-    It features a clean inline-styled UI,
-    responsive design, and persistent message
+    It features a responsive UI with light
+    and dark themes, and persistent message
     storage.
 
 ✨ Features
@@ -17,8 +17,9 @@
         the database
     📱 Responsive UI – Works on mobile &
         desktop
-    🎨 Clean design – Gradient background,
-        rounded inputs, inline styles
+    🎨 Room key tags – The room name sets the
+        tag's colour, so a typo is easy to
+        spot
     💾 Persistent chat history – Messages
         are saved in MongoDB and retrieved
         when you join room again
@@ -39,18 +40,18 @@
 
 📸 Screenshots
 
-     
-<img width="600" height="600" alt="Screenshot 2025-08-08 204715" src="https://github.com/user-attachments/assets/ede601c1-31dc-45e5-9be3-568497decd72" />
-<img width="600" height="600" alt="Screenshot 2025-08-08 204920" src="https://github.com/user-attachments/assets/78cdb71f-a83b-4c9b-ae17-eda431fda750" />
-<img width="600" height="600" alt="Screenshot 2025-08-08 205432" src="https://github.com/user-attachments/assets/fef011c8-26e6-4ce1-86f8-57512a9a4ae9" />
+Join a room
 
+<img width="800" alt="Join screen: a green key tag printed with the room name weekend-trek, next to the room name, password and your name fields" src="docs/screenshots/join.png" />
 
+Room created
 
+<img width="800" alt="A new room called hostel-202, asking you to share its name and password" src="docs/screenshots/room-created.png" />
 
+Chat
 
+<img width="800" alt="A conversation between four people in the weekend-trek room" src="docs/screenshots/chat.png" />
 
+On a phone, in light and dark
 
-
-
-
-
+<img width="260" alt="Join screen on a phone" src="docs/screenshots/phone-join.png" /> <img width="260" alt="Chat on a phone, light theme" src="docs/screenshots/phone-chat.png" /> <img width="260" alt="Chat on a phone, dark theme" src="docs/screenshots/phone-chat-dark.png" />
